@@ -66,7 +66,7 @@ export function DataTable<TData, TValue>({
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
-    pageSize: 12,
+    pageSize: 10,
   });
   const table = useReactTable({
     data,
@@ -203,7 +203,7 @@ export function DataTable<TData, TValue>({
         </Button>
       </div> */}
       {/* <div className="flex items-center justify-between gap-4"> */}
-      <div className="flex items-center justify-end space-x-2 py-4">
+      <div className="flex items-center justify-end space-x-2">
         <Field orientation="horizontal" className="w-fit">
           <FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
           <Select
@@ -221,9 +221,9 @@ export function DataTable<TData, TValue>({
             <SelectContent align="start">
               <SelectGroup>
                 <SelectItem value="10">10</SelectItem>
-                <SelectItem value="10">15</SelectItem>
+                <SelectItem value="15">15</SelectItem>
                 <SelectItem value="25">25</SelectItem>
-                <SelectItem value="50">50</SelectItem>
+                <SelectItem value="30">30</SelectItem>
                 <SelectItem value="100">100</SelectItem>
               </SelectGroup>
             </SelectContent>
