@@ -1,18 +1,20 @@
 "use client"
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
-import { cyberPunk, valorant } from "@/components/themes"
+import { cyberPunk, valorant, twitter } from "@/components/themes"
 
 const storageKey = "theme"
 const themeConfigs = {
   cyberpunk: cyberPunk,
   valorant: valorant,
+  twitter: twitter,
 } as const
 
 const cyberpunkKeys = Object.keys(cyberPunk.light)
 const valorantKeys = Object.keys(valorant.light)
+const twitterKeys = Object.keys(twitter.light)
 
-type ThemeName = "light" | "dark" | "system" | "cyberpunk-light" | "cyberpunk-dark" | "valorant-light" | "valorant-dark"
+type ThemeName = "light" | "dark" | "system" | "cyberpunk-light" | "cyberpunk-dark" | "valorant-light" | "valorant-dark" | "twitter-light" | "twitter-dark"
 type ResolvedTheme = "light" | "dark"
 
 interface ThemeContextValue {
@@ -32,12 +34,13 @@ interface ThemeProviderProps {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
 function isCustomTheme(theme?: string) {
-  return theme?.startsWith("cyberpunk") || theme?.startsWith("valorant")
+  return theme?.startsWith("cyberpunk") || theme?.startsWith("valorant") || theme?.startsWith("twitter")
 }
 
 function getCustomThemeName(theme?: string) {
   if (theme?.startsWith("cyberpunk")) return "cyberpunk"
   if (theme?.startsWith("valorant")) return "valorant"
+  if (theme?.startsWith("twitter")) return "twitter"
   return null
 }
 
@@ -82,6 +85,7 @@ export function ThemeProvider({
     const initialTheme = storedTheme ?? defaultTheme
     const initialResolvedTheme = resolveTheme(initialTheme, getSystemTheme())
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(initialTheme)
     setResolvedTheme(initialResolvedTheme)
   }, [defaultTheme])
@@ -107,6 +111,7 @@ export function ThemeProvider({
     if (!isCustomTheme(theme)) {
       cyberpunkKeys.forEach((key) => root.style.removeProperty(key))
       valorantKeys.forEach((key) => root.style.removeProperty(key))
+      twitterKeys.forEach((key) => root.style.removeProperty(key))
       root.removeAttribute("data-theme")
     } else {
       const themeName = getCustomThemeName(theme)

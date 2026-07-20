@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 
-const DARK_THEMES = new Set(["dark", "cyberpunk-dark", "valorant-dark"]);
+const DARK_THEMES = new Set(["dark", "cyberpunk-dark", "valorant-dark", "twitter-dark"]);
 
 export function ModeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -31,6 +31,14 @@ export function ModeToggle() {
 
       case "valorant-dark":
         setTheme("valorant-light");
+        return;
+
+      case "twitter-dark":
+        setTheme("twitter-light");
+        return;
+
+      case "twitter-light":
+        setTheme("twitter-dark");
         return;
 
       case "system":

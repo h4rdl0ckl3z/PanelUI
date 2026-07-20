@@ -18,6 +18,7 @@ const themes = [
   { value: "system", label: "Default" },
   { value: "cyberpunk-light", label: "Cyberpunk" },
   { value: "valorant-light", label: "Valorant" },
+  { value: "twitter-light", label: "Twitter" },
 ] as const
 
 export function ThemeSelector() {

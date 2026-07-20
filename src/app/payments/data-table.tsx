@@ -108,7 +108,10 @@ export function DataTable<TData, TValue>({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="outline" className="ml-auto">
+              <Button
+                variant="outline"
+                className="ml-auto border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground"
+              >
                 Columns
               </Button>
             }
@@ -233,12 +236,15 @@ export function DataTable<TData, TValue>({
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                href="#"
                 onClick={() => table.previousPage()}
+                className="border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground"
               />
             </PaginationItem>
             <PaginationItem>
-              <PaginationNext href="#" onClick={() => table.nextPage()} />
+              <PaginationNext
+                onClick={() => table.nextPage()}
+                className="border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground"
+              />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
