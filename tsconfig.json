@@ -28,7 +28,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
-, "src/components/app-sidebar.tsx-bak", "src/components/nav-main.tsx-bak"  ],
+    "**/*.mts" 
+  ],
   "exclude": ["node_modules"]
 }
